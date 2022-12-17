@@ -14,7 +14,7 @@ The values that are interesting for calibration are:
  * `AspectMin` (Default: 1.0)
  * `AspectMax` (Default: 2.5)
 
-To calibrate iptsd, you need to measure the size of your own fingers and then input those values into the configuration file at `/etc/ipts.conf`. But before you go away and grab a ruler (or just go away), wait! To make this easier, iptsd includes a tool that will do these measurements for you: `iptsd-calibrate`.
+To calibrate iptsd, you need to measure the size of your own fingers and then input those values into the configuration file of the daemon. But before you go away and grab a ruler (or just go away), wait! To make this easier, iptsd includes a tool that will do these measurements for you: `iptsd-calibrate`.
 
 The first thing you need to do is stop iptsd.
 
@@ -58,7 +58,17 @@ In this case the new values would be:
  * `AspectMin`: 1.021
  * `AspectMax`: 2.323
 
-Open `/etc/ipts.conf` with a text editor of your choice, uncomment the variables listed above and adjust their value accordingly. After you did that, you can restart iptsd and try out your new calibration.
+Create a file `/etc/iptsd.d/90-calibration.conf` with a text editor of your choice, and enter the above values like this:
+
+```ini
+[Contacts]
+SizeMin = 0.425
+SizeMax = 0.859
+AspectMin = 1.021
+AspectMax = 2.323
+```
+
+After you did that, you can restart iptsd and try out your new calibration.
 
 ```bash
 sudo systemctl start iptsd@$(sudo iptsd-find-hidraw).service
