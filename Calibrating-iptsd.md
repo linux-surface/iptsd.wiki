@@ -1,11 +1,3 @@
-------
-
-**THIS ONLY APPLIES IF YOUR IPTSD WAS BUILT FROM THE MASTER BRANCH**
-
-The iptsd version on the linux-surface package repository uses a much older codebase and does not have the improvements to palm rejection and the tools that this guide needs.
-
------
-
 The palm rejection of iptsd relies on measuring the size and aspect ratio of every contact and then comparing these values to a reference to determine whether the contact is valid or not. The default values will try to cover the finger size of most people, but it is possible (and recommended) to tune these values to better match your fingers. This by extension will also improve palm rejection.
 
 The values that are interesting for calibration are:
