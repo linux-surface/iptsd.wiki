@@ -71,7 +71,7 @@ AspectMax = 2.323
 After you did that, you can restart iptsd and try out your new calibration.
 
 ```bash
-sudo systemctl start iptsd@$(sudo iptsd-find-hidraw).service
+sudo systemctl start $(sudo iptsd-find-service)
 ```
 
 If you have issues with iptsd not detecting a particular gesture or contact, you should repeat this process and only do the gesture that iptsd has problems with. Then compare the reported values with the ones from your earlier run and adjust them accordingly.
